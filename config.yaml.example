@@ -1,0 +1,264 @@
+# SideClaw Configuration Example
+# Copy this file to config/config.yaml and fill in your values
+
+# =============================================================================
+# PLATFORM SETTINGS
+# =============================================================================
+platform:
+  # Platform type: telegram, discord, slack, or webhook
+  name: "telegram"
+  
+  # Bot token from platform provider
+  token: "YOUR_BOT_TOKEN_HERE"
+  
+  # Webhook URL (required for webhook mode, optional for polling)
+  webhook_url: ""
+  
+  # Polling interval in seconds (for polling mode)
+  polling_interval: 1
+  
+  # Request timeout in seconds
+  timeout: 30
+
+# =============================================================================
+# AI PROVIDER SETTINGS
+# =============================================================================
+ai:
+  # Provider: anthropic, openai, local, or xai
+  provider: "anthropic"
+  
+  # API key for the provider
+  api_key: "YOUR_API_KEY_HERE"
+  
+  # Model to use (provider-specific)
+  # Anthropic: claude-opus-4-5, claude-sonnet-4-6, claude-haiku-4-5
+  # OpenAI: gpt-4o, gpt-4o-mini, gpt-3.5-turbo
+  # xAI: grok-4, grok-3
+  model: "claude-sonnet-4-6"
+  
+  # Maximum tokens per response
+  max_tokens: 4096
+  
+  # Temperature (0.0 - 1.0, lower = more deterministic)
+  temperature: 0.7
+  
+  # System prompt/persona
+  system_prompt: |
+    You are a helpful AI assistant. Be concise and direct.
+  
+  # Timeout for AI requests (seconds)
+  timeout: 60
+  
+  # Retry configuration
+  retry:
+    max_attempts: 3
+    backoff_factor: 2
+
+# =============================================================================
+# SPEECH-TO-TEXT SETTINGS (Optional)
+# =============================================================================
+stt:
+  # Enable/disable voice message processing
+  enabled: true
+  
+  # Provider: local (whisper.cpp), openai, or cloud
+  provider: "local"
+  
+  # Model path (for local provider)
+  model_path: "./models/whisper-base.bin"
+  
+  # Model size if downloading: tiny, base, small, medium, large
+  model_size: "base"
+  
+  # Language code (auto-detect if empty)
+  language: "en"
+  
+  # OpenAI API key (if using OpenAI provider)
+  openai_api_key: ""
+  
+  # Maximum audio duration (seconds)
+  max_duration: 300
+  
+  # Delete audio files after transcription
+  cleanup_audio: true
+
+# =============================================================================
+# TEXT-TO-SPEECH SETTINGS (Optional)
+# =============================================================================
+tts:
+  # Enable/disable voice responses
+  enabled: false
+  
+  # Provider: elevenlabs, openai, or local
+  provider: "elevenlabs"
+  
+  # API key for cloud providers
+  api_key: ""
+  
+  # Voice ID (provider-specific)
+  voice_id: ""
+  
+  # Speed: 0.5 - 2.0 (1.0 = normal)
+  speed: 1.0
+
+# =============================================================================
+# SECURITY SETTINGS
+# =============================================================================
+security:
+  # Allow all users (set to false to restrict)
+  allow_all: false
+  
+  # List of allowed usernames/handles (without @)
+  allowed_users:
+    - "your_telegram_username"
+  
+  # List of allowed user IDs (numeric, more secure)
+  allowed_user_ids: []
+  
+  # Admin users (can run admin commands)
+  admin_users: []
+  
+  # Encryption key for sensitive data (generate with: openssl rand -hex 32)
+  encryption_key: ""
+  
+  # Rate limiting
+  rate_limit:
+    enabled: true
+    # Requests per minute per user
+    requests_per_minute: 30
+    # Burst allowance
+    burst: 5
+
+# =============================================================================
+# STORAGE SETTINGS
+# =============================================================================
+storage:
+  # Storage type: local, sqlite, or postgres
+  type: "sqlite"
+  
+  # Local storage path
+  data_dir: "./data"
+  
+  # SQLite settings
+  sqlite:
+    database: "./data/sideclaw.db"
+  
+  # PostgreSQL settings (if using postgres)
+  postgres:
+    host: "localhost"
+    port: 5432
+    database: "sideclaw"
+    user: "sideclaw"
+    password: ""
+    ssl_mode: "prefer"
+  
+  # Message retention (days, 0 = forever)
+  retention_days: 30
+  
+  # Maximum stored conversations per user
+  max_conversations_per_user: 100
+
+# =============================================================================
+# SERVER SETTINGS
+# =============================================================================
+server:
+  # Host to bind to
+  host: "0.0.0.0"
+  
+  # Port to listen on
+  port: 8080
+  
+  # Number of worker processes
+  workers: 1
+  
+  # Maximum concurrent connections
+  max_connections: 100
+  
+  # Request timeout (seconds)
+  request_timeout: 30
+  
+  # CORS origins (for webhook/API mode)
+  cors_origins:
+    - "http://localhost:3000"
+  
+  # SSL/TLS (for production)
+  ssl:
+    enabled: false
+    cert_path: ""
+    key_path: ""
+
+# =============================================================================
+# LOGGING SETTINGS
+# =============================================================================
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  
+  # Log format: text or json
+  format: "text"
+  
+  # Log to file
+  file: "logs/sideclaw.log"
+  
+  # Log to console
+  console: true
+  
+  # Max log file size (MB)
+  max_size: 10
+  
+  # Number of backup log files
+  backups: 5
+  
+  # Log rotation (daily, hourly, or size)
+  rotation: "size"
+
+# =============================================================================
+# FEATURE FLAGS
+# =============================================================================
+features:
+  # Enable file upload processing
+  file_uploads: true
+  
+  # Enable image analysis
+  image_analysis: true
+  
+  # Enable web search
+  web_search: false
+  
+  # Enable calendar integration
+  calendar: false
+  
+  # Enable memory/persistence
+  memory: true
+  
+  # Enable voice responses (TTS)
+  voice_responses: false
+
+# =============================================================================
+# NOTIFICATION SETTINGS (Optional)
+# =============================================================================
+notifications:
+  # Error notification channel
+  error_channel: ""
+  
+  # Daily summary
+  daily_summary: false
+  
+  # Health check alerts
+  health_alerts: true
+
+# =============================================================================
+# DEVELOPMENT SETTINGS
+# =============================================================================
+development:
+  # Enable debug mode (verbose logging, hot reload)
+  debug: false
+  
+  # Enable auto-reload on code changes
+  reload: false
+  
+  # Mock external APIs (for testing)
+  mock_apis: false
+  
+  # Test user ID (bypasses security)
+  test_user: ""
